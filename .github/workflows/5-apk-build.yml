@@ -47,32 +47,24 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: gradle assembleDebug --no-daemon --stacktrace
 
-      - name: Collect APKs with Arabic names
+      - name: Collect one APK per flavor
         run: |
           mkdir -p dist
-          name_for() {
-            case "$1" in
-              hub) echo "أدوات-عبده" ;;
-              candidates) echo "لوحة-المرشحين" ;;
-              messages) echo "صفحة-الرسايل" ;;
-              schedule) echo "جدول-النهارده" ;;
-              dashboard) echo "الداشبورد" ;;
-              tasks) echo "المهام" ;;
-              expenses) echo "المصروفات" ;;
-              clients) echo "العملاء" ;;
-              invoices) echo "الفواتير-والمخزون" ;;
-              imageeditor) echo "محرر-الصور" ;;
-              qr) echo "QR" ;;
-              cv) echo "السيرة-الذاتية" ;;
-              pdf) echo "أدوات-PDF" ;;
-              *) echo "$1" ;;
-            esac
-          }
           for f in App/app/build/outputs/apk/*/debug/*.apk; do
             fl=$(basename "$(dirname "$(dirname "$f")")")
-            cp "$f" "dist/$(name_for "$fl").apk"
+            case "$fl" in
+              imageeditor) out="image-editor" ;;
+              *) out="$fl" ;;
+            esac
+            cp "$f" "dist/$out.apk"
           done
           ls -l dist
+          n=$(ls dist/*.apk | wc -l)
+          echo "APKs: $n"
+          if [ "$n" -lt 13 ]; then
+            echo "Expected 13 APKs, got $n" >&2
+            exit 1
+          fi
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -84,7 +76,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view apk-latest > /dev/null 2>&1 || gh release create apk-latest --title "تطبيقات أدوات عبده" --notes "كل أداة في تطبيق لوحدها، وكمان تطبيق واحد فيه كل الأدوات."
+          gh release view apk-latest > /dev/null 2>&1 || gh release create apk-latest --title "تطبيقات أدوات عبده" --notes "كل أداة في تطبيق لوحدها، وكمان تطبيق واحد فيه كل الأدوات. أسماء الملفات بالإنجليزي، وكل تطبيق اسمه بالعربي جوه الموبايل."
           gh release upload apk-latest dist/*.apk --clobber
-          cp "dist/أدوات-عبده.apk" app-debug.apk
+          cp dist/hub.apk app-debug.apk
           gh release upload apk-latest app-debug.apk --clobber
