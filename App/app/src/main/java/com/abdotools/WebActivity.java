@@ -36,7 +36,7 @@ public class WebActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        String url = getIntent().getStringExtra("url");
+        final String url = getIntent().getStringExtra("url");
         String name = getIntent().getStringExtra("name");
         if (url == null) { finish(); return; }
 
@@ -49,20 +49,24 @@ public class WebActivity extends Activity {
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setBackgroundColor(BAR);
-        bar.setPadding(dp(6), dp(6), dp(6), dp(6));
+        bar.setPadding(dp(4), dp(4), dp(4), dp(4));
 
         TextView back = button("رجوع");
         TextView title = new TextView(this);
         title.setText(name == null ? "" : name);
         title.setTextColor(TEXT);
-        title.setTextSize(16);
+        title.setTextSize(15);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setGravity(Gravity.CENTER);
+        title.setSingleLine(true);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         TextView reload = button("تحديث");
+        TextView browser = button("متصفح");
 
         bar.addView(back);
         bar.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
         bar.addView(reload);
+        bar.addView(browser);
         root.addView(bar, new LinearLayout.LayoutParams(-1, -2));
 
         swipe = new SwipeRefreshLayout(this);
@@ -151,6 +155,18 @@ public class WebActivity extends Activity {
                 web.reload();
             }
         });
+        browser.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String u = web == null ? null : web.getUrl();
+                if (u == null || u.length() == 0) u = url;
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u)));
+                } catch (Exception e) {
+                    Toast.makeText(WebActivity.this, "مش قادر أفتح المتصفح", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
 
         web.loadUrl(url);
     }
@@ -159,19 +175,17 @@ public class WebActivity extends Activity {
         TextView t = new TextView(this);
         t.setText(label);
         t.setTextColor(GREEN);
-        t.setTextSize(14);
+        t.setTextSize(13);
         t.setTypeface(Typeface.DEFAULT_BOLD);
         t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(12), dp(10), dp(12), dp(10));
+        t.setPadding(dp(10), dp(8), dp(10), dp(8));
         t.setClickable(true);
         return t;
     }
 
     private boolean handle(Uri u) {
         String scheme = u.getScheme() == null ? "" : u.getScheme().toLowerCase();
-        String host = u.getHost() == null ? "" : u.getHost().toLowerCase();
-        if ((scheme.equals("http") || scheme.equals("https"))
-                && (host.endsWith("instinct.com") || host.endsWith("surge.sh"))) {
+        if (scheme.equals("http") || scheme.equals("https")) {
             return false;
         }
         try {
