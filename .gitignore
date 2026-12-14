@@ -1,0 +1,61 @@
+# ===== أسرار ومفاتيح — متتسجلش أبداً =====
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.ppk
+secrets.json
+secrets.yaml
+credentials.json
+token.txt
+
+# ===== ميديا كبيرة (الفيديوهات مش مكانها في Git) =====
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aac
+*.ogg
+
+# ===== موديلات الذكاء الاصطناعي =====
+*.onnx
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.ckpt
+models/
+
+# ===== مخرجات التشغيل =====
+output/
+outputs/
+renders/
+tmp/
+temp/
+work/
+*.srt
+*.ass
+!Workflows/**/sample.srt
+
+# ===== بايثون =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+*.egg-info/
+
+# ===== نظام ومحرر =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
