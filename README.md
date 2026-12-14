@@ -113,3 +113,29 @@ fc-list | grep -i -E "amiri|naskh"
 
 ## الأمان
 مفيش أي مفتاح API أو توكن في المستودع ده. قبل ما تعمل commit لأي حاجة، اقرأ [`SECURITY.md`](SECURITY.md).
+
+---
+
+## تطبيقات الأندرويد 📱
+
+كل أداة ليها تطبيق أندرويد لوحده، وكمان تطبيق واحد (hub) فيه كل الأدوات وبتحط فيه أي لينك جديد.
+كل التطبيقات بتتثبت جنب بعض، وبتتحدّث من نفس اللينك في كل مرة.
+
+| التطبيق | الملف | التحميل |
+| --- | --- | --- |
+| أدوات عبده (التطبيق الكامل) | `hub.apk` | [تحميل](https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/hub.apk) |
+| لوحة المرشحين | `candidates.apk` | [تحميل](https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/candidates.apk) |
+| صفحة الرسايل | `messages.apk` | [تحميل](https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/messages.apk) |
+| جدول النهارده | `schedule.apk` | [تحميل](https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/schedule.apk) |
+| الداشبورد | `dashboard.apk` | [تحميل](https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/dashboard.apk) |
+| المهام | `tasks.apk` | [تحميل](https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/tasks.apk) |
+| المصروفات | `expenses.apk` | [تحميل](https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/expenses.apk) |
+| العملاء | `clients.apk` | [تحميل](https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/clients.apk) |
+| الفواتير والمخزون | `invoices.apk` | [تحميل](https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/invoices.apk) |
+| محرر الصور | `image-editor.apk` | [تحميل](https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/image-editor.apk) |
+| QR | `qr.apk` | [تحميل](https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/qr.apk) |
+| السيرة الذاتية | `cv.apk` | [تحميل](https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/cv.apk) |
+| أدوات PDF | `pdf.apk` | [تحميل](https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/pdf.apk) |
+
+> أسماء الملفات بالإنجليزي لأن جيت‌هاب بيشيل الحروف العربية من أسماء الملفات، لكن اسم كل تطبيق على الموبايل بالعربي.
+> رابط التطبيق الكامل: `https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/app-debug.apk`
