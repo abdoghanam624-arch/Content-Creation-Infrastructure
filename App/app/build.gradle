@@ -13,8 +13,8 @@ android {
     defaultConfig {
         minSdk 24
         targetSdk 34
-        versionCode 6
-        versionName "1.4"
+        versionCode 8
+        versionName "1.6"
     }
 
     buildFeatures {
@@ -47,9 +47,9 @@ android {
         candidates {
             dimension "tool"
             applicationId "com.abdotools.candidates"
-            resValue "string", "app_name", "لوحة المرشحين"
+            resValue "string", "app_name", "وظفني"
             buildConfigField "String", "START_URL", '"file:///android_asset/wazafni.html"'
-            buildConfigField "String", "APP_NAME", '"لوحة المرشحين"'
+            buildConfigField "String", "APP_NAME", '"وظفني"'
             buildConfigField "String", "ONLINE_URL", '"https://files.instinct.com/6ul6vuseolt0"'
         }
         messages {
