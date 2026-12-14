@@ -13,8 +13,8 @@ android {
     defaultConfig {
         minSdk 24
         targetSdk 34
-        versionCode 4
-        versionName "1.2"
+        versionCode 5
+        versionName "1.3"
     }
 
     buildFeatures {
@@ -42,13 +42,15 @@ android {
             resValue "string", "app_name", "أدوات عبده"
             buildConfigField "String", "START_URL", '""'
             buildConfigField "String", "APP_NAME", '"أدوات عبده"'
+            buildConfigField "String", "ONLINE_URL", '""'
         }
         candidates {
             dimension "tool"
             applicationId "com.abdotools.candidates"
             resValue "string", "app_name", "لوحة المرشحين"
-            buildConfigField "String", "START_URL", '"https://files.instinct.com/6ul6vuseolt0"'
+            buildConfigField "String", "START_URL", '"file:///android_asset/wazafni.html"'
             buildConfigField "String", "APP_NAME", '"لوحة المرشحين"'
+            buildConfigField "String", "ONLINE_URL", '"https://files.instinct.com/6ul6vuseolt0"'
         }
         messages {
             dimension "tool"
@@ -56,6 +58,7 @@ android {
             resValue "string", "app_name", "صفحة الرسايل"
             buildConfigField "String", "START_URL", '"https://files.instinct.com/32n2crd94pvb"'
             buildConfigField "String", "APP_NAME", '"صفحة الرسايل"'
+            buildConfigField "String", "ONLINE_URL", '""'
         }
         schedule {
             dimension "tool"
@@ -63,6 +66,7 @@ android {
             resValue "string", "app_name", "جدول النهارده"
             buildConfigField "String", "START_URL", '"https://files.instinct.com/6rjhzszsi9e3"'
             buildConfigField "String", "APP_NAME", '"جدول النهارده"'
+            buildConfigField "String", "ONLINE_URL", '""'
         }
         dashboard {
             dimension "tool"
@@ -70,6 +74,7 @@ android {
             resValue "string", "app_name", "الداشبورد"
             buildConfigField "String", "START_URL", '"https://files.instinct.com/h2eh9akvpytv"'
             buildConfigField "String", "APP_NAME", '"الداشبورد"'
+            buildConfigField "String", "ONLINE_URL", '""'
         }
         tasks {
             dimension "tool"
@@ -77,6 +82,7 @@ android {
             resValue "string", "app_name", "المهام"
             buildConfigField "String", "START_URL", '"https://files.instinct.com/qhr0q9p109ox"'
             buildConfigField "String", "APP_NAME", '"المهام"'
+            buildConfigField "String", "ONLINE_URL", '""'
         }
         expenses {
             dimension "tool"
@@ -84,6 +90,7 @@ android {
             resValue "string", "app_name", "المصروفات"
             buildConfigField "String", "START_URL", '"https://files.instinct.com/8u5ozcqs5cs7"'
             buildConfigField "String", "APP_NAME", '"المصروفات"'
+            buildConfigField "String", "ONLINE_URL", '""'
         }
         clients {
             dimension "tool"
@@ -91,6 +98,7 @@ android {
             resValue "string", "app_name", "العملاء"
             buildConfigField "String", "START_URL", '"https://files.instinct.com/s439xfr5f0i5"'
             buildConfigField "String", "APP_NAME", '"العملاء"'
+            buildConfigField "String", "ONLINE_URL", '""'
         }
         invoices {
             dimension "tool"
@@ -98,6 +106,7 @@ android {
             resValue "string", "app_name", "الفواتير والمخزون"
             buildConfigField "String", "START_URL", '"https://files.instinct.com/ivskjh4jugqz"'
             buildConfigField "String", "APP_NAME", '"الفواتير والمخزون"'
+            buildConfigField "String", "ONLINE_URL", '""'
         }
         imageeditor {
             dimension "tool"
@@ -105,6 +114,7 @@ android {
             resValue "string", "app_name", "محرر الصور"
             buildConfigField "String", "START_URL", '"https://abdo-tools.surge.sh/image/"'
             buildConfigField "String", "APP_NAME", '"محرر الصور"'
+            buildConfigField "String", "ONLINE_URL", '""'
         }
         qr {
             dimension "tool"
@@ -112,6 +122,7 @@ android {
             resValue "string", "app_name", "QR"
             buildConfigField "String", "START_URL", '"https://abdo-tools.surge.sh/qr/"'
             buildConfigField "String", "APP_NAME", '"QR"'
+            buildConfigField "String", "ONLINE_URL", '""'
         }
         cv {
             dimension "tool"
@@ -119,6 +130,7 @@ android {
             resValue "string", "app_name", "السيرة الذاتية"
             buildConfigField "String", "START_URL", '"https://abdo-tools.surge.sh/cv/"'
             buildConfigField "String", "APP_NAME", '"السيرة الذاتية"'
+            buildConfigField "String", "ONLINE_URL", '""'
         }
         pdf {
             dimension "tool"
@@ -126,6 +138,7 @@ android {
             resValue "string", "app_name", "أدوات PDF"
             buildConfigField "String", "START_URL", '"https://abdo-tools.surge.sh/pdf/"'
             buildConfigField "String", "APP_NAME", '"أدوات PDF"'
+            buildConfigField "String", "ONLINE_URL", '""'
         }
     }
 
