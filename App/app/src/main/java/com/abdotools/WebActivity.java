@@ -106,6 +106,7 @@ public class WebActivity extends Activity {
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
 
         web.addJavascriptInterface(new Bridge(), "AbdoSave");
+        web.addJavascriptInterface(new InstinctBridge(), "InstinctAndroid");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -253,6 +254,41 @@ public class WebActivity extends Activity {
         }
     }
 
+    public class InstinctBridge {
+        @JavascriptInterface
+        public boolean openExternal(String url, String targetPackage) {
+            if (url == null || url.trim().length() == 0) {
+                return false;
+            }
+            Uri uri;
+            try {
+                uri = Uri.parse(url.trim());
+            } catch (Exception e) {
+                return false;
+            }
+            String pkg = targetPackage == null ? "" : targetPackage.trim();
+            if (pkg.length() > 0) {
+                try {
+                    Intent direct = new Intent(Intent.ACTION_VIEW, uri);
+                    direct.setPackage(pkg);
+                    direct.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(direct);
+                    return true;
+                } catch (Exception notInstalled) {
+                    // preferred app is missing: fall back to a plain view below
+                }
+            }
+            try {
+                Intent plain = new Intent(Intent.ACTION_VIEW, uri);
+                plain.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(plain);
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+    }
+
     private void saveBlob(String name, String mime, String b64, boolean base64) {
         try {
             byte[] data = base64 ? Base64.decode(b64, Base64.DEFAULT) : b64.getBytes("UTF-8");
@@ -302,11 +338,7 @@ public class WebActivity extends Activity {
                 || host.equals("api.whatsapp.com") || host.equals("chat.whatsapp.com")
                 || host.equals("web.whatsapp.com") || scheme.equals("whatsapp");
         if (whatsapp) {
-            try {
-                Intent i = new Intent(Intent.ACTION_VIEW, u);
-                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(i);
-            } catch (Exception e) {
+            if (!new InstinctBridge().openExternal(u.toString(), "com.whatsapp")) {
                 toast("مش قادر أفتح واتساب");
             }
             return true;
