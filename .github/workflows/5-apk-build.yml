@@ -91,6 +91,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git rm -q -f App/1-settings.gradle App/2-build.gradle || true
           git rm -q -r -f ".github/workflows/build-apk.yml" || true
+          git rm -q -r -f ".github/workflows/apk-build.yml" || true
+          git rm -q -r -f ".github/workflows/.github" || true
           git add -A App
           if git diff --cached --quiet; then
             echo "source already in repo"
