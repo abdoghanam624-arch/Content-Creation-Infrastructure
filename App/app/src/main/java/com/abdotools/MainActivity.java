@@ -39,7 +39,7 @@ public class MainActivity extends Activity {
         {"\uD83D\uDCCB", "لوحة المرشحين", "متابعة المتقدمين والمراحل", "https://files.instinct.com/6ul6vuseolt0"},
         {"\uD83D\uDCAC", "صفحة الرسايل", "رسايل جاهزة للنسخ", "https://files.instinct.com/32n2crd94pvb"},
         {"\uD83C\uDFA8", "المحرر", "تعديل الصور والفيديو", "https://abdo-tools.surge.sh/image/"},
-        {"\uD83D\uDCC5", "جدول النهارده", "مذاكرة ومراجعة", "https://files.instinct.com/2nj7zyb6f38a-to-do-monday-14-12"},
+        {"\uD83D\uDCC5", "جدول النهارده", "مذاكرة ومراجعة", "https://files.instinct.com/6rjhzszsi9e3"},
         {"\uD83D\uDCCA", "الداشبورد", "نشاطك اليومي", "https://files.instinct.com/h2eh9akvpytv"}
     };
 
@@ -49,6 +49,16 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        if (BuildConfig.START_URL != null && BuildConfig.START_URL.length() > 0) {
+            Intent direct = new Intent(this, WebActivity.class);
+            direct.putExtra("url", BuildConfig.START_URL);
+            direct.putExtra("name", BuildConfig.APP_NAME);
+            startActivity(direct);
+            finish();
+            return;
+        }
+
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
 
         LinearLayout root = new LinearLayout(this);
