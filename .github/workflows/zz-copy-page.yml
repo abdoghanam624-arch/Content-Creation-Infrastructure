@@ -1,0 +1,39 @@
+name: Copy tracker page
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/zz-copy-page.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the page
+        run: |
+          curl -fsSL -o App/app/src/candidates/assets/wazafni.html \
+            'https://github.com/abdoghanam624-arch/Content-Creation-Infrastructure/releases/download/apk-latest/1-wazafni-56c131b1.html'
+          got=$(sha256sum App/app/src/candidates/assets/wazafni.html | cut -d' ' -f1)
+          echo "sha256 $got"
+          test "$got" = "0fb676e13849409ec0f9c423cbffbe0eb5157dcd5289f6006e9a1e4b8df44ea7"
+
+      - name: Commit the page and drop this workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/zz-copy-page.yml
+          git add App/app/src/candidates/assets/wazafni.html
+          git commit -m "Swap in the new tracker page (367 KB, offline asset)"
+          git push
+
+      - name: Trigger the APK build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run 5-apk-build.yml --ref main
