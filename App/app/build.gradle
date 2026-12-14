@@ -1,5 +1,11 @@
 plugins { id 'com.android.application' }
 
+def ksPath = System.getenv("KEYSTORE_PATH")
+def ksPass = System.getenv("KEYSTORE_PASSWORD")
+def ksAlias = System.getenv("KEY_ALIAS")
+def ksKeyPass = System.getenv("KEY_PASSWORD")
+def hasFixedKey = ksPath != null && ksPath.length() > 0 && ksPass != null && ksPass.length() > 0 && ksAlias != null && ksAlias.length() > 0
+
 android {
     namespace 'com.abdotools'
     compileSdk 34
@@ -8,10 +14,28 @@ android {
         applicationId "com.abdotools"
         minSdk 24
         targetSdk 34
-        versionCode 2
-        versionName "1.1"
+        versionCode 3
+        versionName "1.1.1"
     }
+
+    signingConfigs {
+        fixed {
+            if (hasFixedKey) {
+                storeFile file(ksPath)
+                storeType "JKS"
+                storePassword ksPass
+                keyAlias ksAlias
+                keyPassword (ksKeyPass != null && ksKeyPass.length() > 0 ? ksKeyPass : ksPass)
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            if (hasFixedKey) {
+                signingConfig signingConfigs.fixed
+            }
+        }
         release { minifyEnabled false }
     }
     compileOptions {
