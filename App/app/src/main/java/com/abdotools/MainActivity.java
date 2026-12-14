@@ -54,6 +54,7 @@ public class MainActivity extends Activity {
             Intent direct = new Intent(this, WebActivity.class);
             direct.putExtra("url", BuildConfig.START_URL);
             direct.putExtra("name", BuildConfig.APP_NAME);
+            direct.putExtra("onlineUrl", BuildConfig.ONLINE_URL);
             startActivity(direct);
             finish();
             return;
