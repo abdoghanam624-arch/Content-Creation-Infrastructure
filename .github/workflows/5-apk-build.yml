@@ -84,3 +84,5 @@ jobs:
           gh release upload apk-latest dist/*.apk --clobber
           cp dist/hub.apk app-debug.apk
           gh release upload apk-latest app-debug.apk --clobber
+
+# rebuild trigger
