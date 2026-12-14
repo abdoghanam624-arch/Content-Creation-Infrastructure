@@ -11,11 +11,14 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.abdotools"
         minSdk 24
         targetSdk 34
-        versionCode 3
-        versionName "1.1.1"
+        versionCode 4
+        versionName "1.2"
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     signingConfigs {
@@ -27,6 +30,102 @@ android {
                 keyAlias ksAlias
                 keyPassword (ksKeyPass != null && ksKeyPass.length() > 0 ? ksKeyPass : ksPass)
             }
+        }
+    }
+
+    flavorDimensions "tool"
+
+    productFlavors {
+        hub {
+            dimension "tool"
+            applicationId "com.abdotools"
+            resValue "string", "app_name", "أدوات عبده"
+            buildConfigField "String", "START_URL", '""'
+            buildConfigField "String", "APP_NAME", '"أدوات عبده"'
+        }
+        candidates {
+            dimension "tool"
+            applicationId "com.abdotools.candidates"
+            resValue "string", "app_name", "لوحة المرشحين"
+            buildConfigField "String", "START_URL", '"https://files.instinct.com/6ul6vuseolt0"'
+            buildConfigField "String", "APP_NAME", '"لوحة المرشحين"'
+        }
+        messages {
+            dimension "tool"
+            applicationId "com.abdotools.messages"
+            resValue "string", "app_name", "صفحة الرسايل"
+            buildConfigField "String", "START_URL", '"https://files.instinct.com/32n2crd94pvb"'
+            buildConfigField "String", "APP_NAME", '"صفحة الرسايل"'
+        }
+        schedule {
+            dimension "tool"
+            applicationId "com.abdotools.schedule"
+            resValue "string", "app_name", "جدول النهارده"
+            buildConfigField "String", "START_URL", '"https://files.instinct.com/6rjhzszsi9e3"'
+            buildConfigField "String", "APP_NAME", '"جدول النهارده"'
+        }
+        dashboard {
+            dimension "tool"
+            applicationId "com.abdotools.dashboard"
+            resValue "string", "app_name", "الداشبورد"
+            buildConfigField "String", "START_URL", '"https://files.instinct.com/h2eh9akvpytv"'
+            buildConfigField "String", "APP_NAME", '"الداشبورد"'
+        }
+        tasks {
+            dimension "tool"
+            applicationId "com.abdotools.tasks"
+            resValue "string", "app_name", "المهام"
+            buildConfigField "String", "START_URL", '"https://files.instinct.com/qhr0q9p109ox"'
+            buildConfigField "String", "APP_NAME", '"المهام"'
+        }
+        expenses {
+            dimension "tool"
+            applicationId "com.abdotools.expenses"
+            resValue "string", "app_name", "المصروفات"
+            buildConfigField "String", "START_URL", '"https://files.instinct.com/8u5ozcqs5cs7"'
+            buildConfigField "String", "APP_NAME", '"المصروفات"'
+        }
+        clients {
+            dimension "tool"
+            applicationId "com.abdotools.clients"
+            resValue "string", "app_name", "العملاء"
+            buildConfigField "String", "START_URL", '"https://files.instinct.com/s439xfr5f0i5"'
+            buildConfigField "String", "APP_NAME", '"العملاء"'
+        }
+        invoices {
+            dimension "tool"
+            applicationId "com.abdotools.invoices"
+            resValue "string", "app_name", "الفواتير والمخزون"
+            buildConfigField "String", "START_URL", '"https://files.instinct.com/ivskjh4jugqz"'
+            buildConfigField "String", "APP_NAME", '"الفواتير والمخزون"'
+        }
+        imageeditor {
+            dimension "tool"
+            applicationId "com.abdotools.imageeditor"
+            resValue "string", "app_name", "محرر الصور"
+            buildConfigField "String", "START_URL", '"https://abdo-tools.surge.sh/image/"'
+            buildConfigField "String", "APP_NAME", '"محرر الصور"'
+        }
+        qr {
+            dimension "tool"
+            applicationId "com.abdotools.qr"
+            resValue "string", "app_name", "QR"
+            buildConfigField "String", "START_URL", '"https://abdo-tools.surge.sh/qr/"'
+            buildConfigField "String", "APP_NAME", '"QR"'
+        }
+        cv {
+            dimension "tool"
+            applicationId "com.abdotools.cv"
+            resValue "string", "app_name", "السيرة الذاتية"
+            buildConfigField "String", "START_URL", '"https://abdo-tools.surge.sh/cv/"'
+            buildConfigField "String", "APP_NAME", '"السيرة الذاتية"'
+        }
+        pdf {
+            dimension "tool"
+            applicationId "com.abdotools.pdf"
+            resValue "string", "app_name", "أدوات PDF"
+            buildConfigField "String", "START_URL", '"https://abdo-tools.surge.sh/pdf/"'
+            buildConfigField "String", "APP_NAME", '"أدوات PDF"'
         }
     }
 
