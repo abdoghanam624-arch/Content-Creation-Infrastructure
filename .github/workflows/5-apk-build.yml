@@ -1,6 +1,8 @@
 name: Build APK
 
 on:
+  push:
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -37,7 +39,7 @@ jobs:
           printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/abdo-release.jks"
           echo "KEYSTORE_PATH=$RUNNER_TEMP/abdo-release.jks" >> "$GITHUB_ENV"
 
-      - name: Build debug APK
+      - name: Build all flavors
         working-directory: App
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -45,16 +47,44 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: gradle assembleDebug --no-daemon --stacktrace
 
+      - name: Collect APKs with Arabic names
+        run: |
+          mkdir -p dist
+          name_for() {
+            case "$1" in
+              hub) echo "أدوات-عبده" ;;
+              candidates) echo "لوحة-المرشحين" ;;
+              messages) echo "صفحة-الرسايل" ;;
+              schedule) echo "جدول-النهارده" ;;
+              dashboard) echo "الداشبورد" ;;
+              tasks) echo "المهام" ;;
+              expenses) echo "المصروفات" ;;
+              clients) echo "العملاء" ;;
+              invoices) echo "الفواتير-والمخزون" ;;
+              imageeditor) echo "محرر-الصور" ;;
+              qr) echo "QR" ;;
+              cv) echo "السيرة-الذاتية" ;;
+              pdf) echo "أدوات-PDF" ;;
+              *) echo "$1" ;;
+            esac
+          }
+          for f in App/app/build/outputs/apk/*/debug/*.apk; do
+            fl=$(basename "$(dirname "$(dirname "$f")")")
+            cp "$f" "dist/$(name_for "$fl").apk"
+          done
+          ls -l dist
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: abdo-tools-apk
-          path: App/app/build/outputs/apk/debug/app-debug.apk
+          name: abdo-tools-apks
+          path: dist/*.apk
 
       - name: Publish download release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          APK=App/app/build/outputs/apk/debug/app-debug.apk
-          gh release view apk-latest > /dev/null 2>&1 || gh release create apk-latest --title "تطبيق أدوات عبده" --notes "آخر نسخة من التطبيق: حمّل app-debug.apk وثبّتها على الأندرويد."
-          gh release upload apk-latest "$APK" --clobber
+          gh release view apk-latest > /dev/null 2>&1 || gh release create apk-latest --title "تطبيقات أدوات عبده" --notes "كل أداة في تطبيق لوحدها، وكمان تطبيق واحد فيه كل الأدوات."
+          gh release upload apk-latest dist/*.apk --clobber
+          cp "dist/أدوات-عبده.apk" app-debug.apk
+          gh release upload apk-latest app-debug.apk --clobber
